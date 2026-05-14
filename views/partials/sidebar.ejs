@@ -1,0 +1,27 @@
+<% if (user) { %>
+<aside class="sidebar border-end border-secondary-subtle d-none d-lg-flex flex-column">
+  <div class="p-3 small text-secondary text-uppercase ls-wide">Menyu</div>
+  <nav class="nav flex-column px-2 pb-4 gap-1">
+    <a class="nav-link <%= currentPath.startsWith('/dashboard') ? 'active' : '' %>" href="/dashboard">
+      <i class="bi bi-speedometer2 me-2"></i> Boshqaruv paneli
+    </a>
+    <a class="nav-link <%= currentPath.startsWith('/processes') ? 'active' : '' %>" href="/processes">
+      <i class="bi bi-diagram-3 me-2"></i> Jarayonlar bazasi
+    </a>
+    <a class="nav-link <%= currentPath.startsWith('/logs') ? 'active' : '' %>" href="/logs">
+      <i class="bi bi-journal-text me-2"></i> Tizim jurnali
+    </a>
+    <a class="nav-link <%= currentPath.startsWith('/profile') ? 'active' : '' %>" href="/profile">
+      <i class="bi bi-fingerprint me-2"></i> Profil va sessiya
+    </a>
+  </nav>
+  <div class="mt-auto p-3 small text-secondary">
+    <div class="d-flex align-items-center gap-2">
+      <span class="pulse-dot"></span> Sessiya faol
+    </div>
+    <% if (typeof sessionLast !== 'undefined' && sessionLast) { %>
+    <div class="mt-2 opacity-75">Oxirgi faollik: <%= sessionLast %></div>
+    <% } %>
+  </div>
+</aside>
+<% } %>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <%- include('../partials/head') %>
+  </head>
+  <body class="bg-app text-body auth-body">
+    <div class="auth-wrap d-flex align-items-center justify-content-center py-5 px-3">
+      <div class="auth-card card shadow-lg border-0 w-100" style="max-width: 440px">
+        <div class="card-body p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="auth-logo mx-auto mb-3"><i class="bi bi-envelope-paper fs-2"></i></div>
+            <h1 class="h4 mb-1">Parolni tiklash</h1>
+            <p class="small text-secondary mb-0">Email manzilingizga havola yuboriladi (SMTP bo'lmasa — konsolga chiqadi)</p>
+          </div>
+          <%- include('../partials/flash') %>
+          <form method="post" action="/auth/forgot" class="vstack gap-3">
+            <div>
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control form-control-lg bg-body-secondary border-0" required />
+            </div>
+            <button class="btn btn-cyber btn-lg w-100" type="submit">Havola yuborish</button>
+          </form>
+          <p class="small text-center text-secondary mt-3 mb-0"><a href="/auth/login" class="link-cyan">Kirish sahifasi</a></p>
+        </div>
+      </div>
+    </div>
+    <%- include('../partials/scripts') %>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <%- include('partials/head') %>
+  </head>
+  <body class="bg-app text-body">
+    <%- include('partials/navbar') %>
+    <header class="hero-landing border-bottom border-secondary-subtle">
+      <div class="container py-5 py-lg-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="badge rounded-pill text-bg-cyber mb-3 px-3 py-2">
+              <i class="bi bi-cpu-fill me-1"></i> Diplom loyihasi · kiberxavfsizlik
+            </div>
+            <h1 class="display-5 fw-bold mb-3">
+              Texnologik jarayonlar bazasini avtomatlashtirish va ma'lumotlarni himoya qilish
+            </h1>
+            <p class="lead text-secondary mb-4">
+              Rollar, sessiya, jurnal, qidiruv va filtrlash — barchasi SQLite va Express.js ustida yagona
+              professional boshqaruv paneli.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-cyber btn-lg px-4" href="/auth/login"><i class="bi bi-shield-lock me-2"></i>Tizimga kirish</a>
+              <a class="btn btn-outline-cyber btn-lg px-4" href="/auth/register">Ro'yxatdan o'tish</a>
+            </div>
+            <p class="small text-secondary mt-3 mb-0">
+              <i class="bi bi-info-circle me-1"></i> Boshlang'ich admin: <code>admin</code> / <code>Admin123!</code>
+            </p>
+          </div>
+          <div class="col-lg-5">
+            <div class="glass-card p-4 p-lg-5 shadow-lg">
+              <h2 class="h5 mb-3"><i class="bi bi-grid-1x2-fill me-2 text-cyan"></i> Modullar</h2>
+              <ul class="list-unstyled mb-0 small text-secondary lh-lg">
+                <li><i class="bi bi-check2-circle text-success me-2"></i>Autentifikatsiya va Google OAuth</li>
+                <li><i class="bi bi-check2-circle text-success me-2"></i>Parolni tiklash (Nodemailer)</li>
+                <li><i class="bi bi-check2-circle text-success me-2"></i>RBAC: admin, operator, auditor</li>
+                <li><i class="bi bi-check2-circle text-success me-2"></i>Jarayonlar CRUD + qidiruv/filtr</li>
+                <li><i class="bi bi-check2-circle text-success me-2"></i>SQLite jurnal va diagrammalar</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="container py-5">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="feature-tile h-100 p-4 rounded-4 border border-secondary-subtle">
+            <i class="bi bi-shield-shaded fs-2 text-cyan mb-3 d-block"></i>
+            <h3 class="h6">Xavfsizlik</h3>
+            <p class="small text-secondary mb-0">bcrypt, himoyalangan marshrutlar, tayyor SQL so'rovlar.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-tile h-100 p-4 rounded-4 border border-secondary-subtle">
+            <i class="bi bi-activity fs-2 text-purple mb-3 d-block"></i>
+            <h3 class="h6">Monitoring</h3>
+            <p class="small text-secondary mb-0">Kirish/chiqish va CRUD hodisalari avtomatik jurnalga yoziladi.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-tile h-100 p-4 rounded-4 border border-secondary-subtle">
+            <i class="bi bi-graph-up-arrow fs-2 text-success mb-3 d-block"></i>
+            <h3 class="h6">Analitika</h3>
+            <p class="small text-secondary mb-0">Chart.js bilan jarayon va jurnal statistikasi.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="border-top border-secondary-subtle py-4 mt-auto small text-secondary">
+      <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <span>© <%= new Date().getFullYear() %> Himoya jarayonlari tizimi</span>
+        <span><i class="bi bi-hdd-network me-1"></i>localhost · SQLite</span>
+      </div>
+    </footer>
+    <%- include('partials/scripts') %>
+  </body>
+</html>

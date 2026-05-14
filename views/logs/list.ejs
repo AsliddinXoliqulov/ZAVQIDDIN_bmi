@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <%- include('../partials/head') %>
+  </head>
+  <body class="bg-app text-body">
+    <%- include('../partials/navbar') %>
+    <div class="layout-shell d-flex">
+      <%- include('../partials/sidebar') %>
+      <main class="main-area flex-grow-1 p-3 p-md-4">
+        <div class="container-fluid">
+          <h1 class="h3 mb-3">Tizim jurnali</h1>
+          <p class="text-secondary">Kirish, chiqish, CRUD va parol tiklash hodisalari SQLite da saqlanadi.</p>
+          <%- include('../partials/flash') %>
+          <div class="card card-cyber border-0 shadow-sm">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-dark table-hover table-sm mb-0 align-middle">
+                  <thead class="table-secondary text-dark">
+                    <tr>
+                      <th>ID</th>
+                      <th>Vaqt</th>
+                      <th>Foydalanuvchi</th>
+                      <th>Amal</th>
+                      <th>Tafsilot</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% logs.forEach(function (l) { %>
+                    <tr>
+                      <td><%= l.id %></td>
+                      <td class="text-nowrap small"><%= l.action_time %></td>
+                      <td class="small"><%= l.username || '—' %> <span class="text-secondary">(<%= l.full_name || '' %>)</span></td>
+                      <td><code><%= l.action %></code></td>
+                      <td class="small text-break" style="max-width: 420px"><%= l.details || '—' %></td>
+                    </tr>
+                    <% }) %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <%- include('../partials/scripts') %>
+  </body>
+</html>

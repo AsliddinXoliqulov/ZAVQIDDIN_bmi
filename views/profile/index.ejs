@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <%- include('../partials/head') %>
+  </head>
+  <body class="bg-app text-body">
+    <%- include('../partials/navbar') %>
+    <div class="layout-shell d-flex">
+      <%- include('../partials/sidebar') %>
+      <main class="main-area flex-grow-1 p-3 p-md-4">
+        <div class="container" style="max-width: 900px">
+          <h1 class="h3 mb-3">Profil va avtomatik identifikatsiya</h1>
+          <p class="text-secondary">Oxirgi kirish, IP va brauzer ma'lumotlari sessiya bilan birga yangilanadi.</p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="card card-cyber border-0 shadow-sm h-100">
+                <div class="card-header border-secondary-subtle fw-semibold">Hisob</div>
+                <div class="card-body">
+                  <dl class="row small mb-0">
+                    <dt class="col-5 text-secondary">To'liq ism</dt>
+                    <dd class="col-7"><%= profile.full_name %></dd>
+                    <dt class="col-5 text-secondary">Login</dt>
+                    <dd class="col-7"><%= profile.username %></dd>
+                    <dt class="col-5 text-secondary">Email</dt>
+                    <dd class="col-7 text-break"><%= profile.email %></dd>
+                    <dt class="col-5 text-secondary">Rol</dt>
+                    <dd class="col-7 text-capitalize"><%= profile.role %></dd>
+                    <dt class="col-5 text-secondary">Ro'yxatdan o'tgan</dt>
+                    <dd class="col-7"><%= profile.created_at %></dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card card-cyber border-0 shadow-sm h-100">
+                <div class="card-header border-secondary-subtle fw-semibold">Oxirgi sessiya metama'lumotlari</div>
+                <div class="card-body">
+                  <dl class="row small mb-0">
+                    <dt class="col-5 text-secondary">Oxirgi kirish</dt>
+                    <dd class="col-7 text-break"><%= profile.last_login || "—" %></dd>
+                    <dt class="col-5 text-secondary">IP manzil</dt>
+                    <dd class="col-7 text-break"><%= profile.ip_address || "—" %></dd>
+                    <dt class="col-5 text-secondary">Brauzer / qurilma</dt>
+                    <dd class="col-7 text-break"><%= profile.browser || "—" %></dd>
+                    <dt class="col-5 text-secondary">Sessiya muddati</dt>
+                    <dd class="col-7"><%= sessionInfo.maxAge ? Math.round(sessionInfo.maxAge / 60000) + " daqiqa" : "—" %></dd>
+                    <dt class="col-5 text-secondary">Secure cookie</dt>
+                    <dd class="col-7"><%= sessionInfo.secure ? "Ha (HTTPS)" : "Yo'q (localhost)" %></dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="card card-cyber border-0 shadow-sm">
+                <div class="card-header border-secondary-subtle fw-semibold">Sessiya faolligi</div>
+                <div class="card-body small text-secondary">
+                  Oxirgi so'rov vaqti: <code><%= sessionLast || "—" %></code>. Bu qiymat har bir so'rovdan keyin yangilanadi (faol foydalanuvchi uchun).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <%- include('../partials/scripts') %>
+  </body>
+</html>

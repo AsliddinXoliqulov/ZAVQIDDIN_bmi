@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <%- include('../partials/head') %>
+  </head>
+  <body class="bg-app text-body">
+    <%- include('../partials/navbar') %>
+    <div class="layout-shell d-flex">
+      <%- include('../partials/sidebar') %>
+      <main class="main-area flex-grow-1 p-3 p-md-4">
+        <div class="container-fluid">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div>
+              <h1 class="h3 mb-1">Boshqaruv paneli</h1>
+              <p class="text-secondary mb-0">Real vaqtga yaqin statistika va hodisalar</p>
+            </div>
+            <div class="d-flex gap-2">
+              <span class="badge rounded-pill text-bg-dark border border-secondary-subtle px-3 py-2">
+                <i class="bi bi-shield-check me-1 text-success"></i> Himoya rejasi faol
+              </span>
+            </div>
+          </div>
+          <%- include('../partials/flash') %>
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+              <div class="stat-card p-4 rounded-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small text-secondary">Jarayonlar</span>
+                  <i class="bi bi-diagram-3 text-cyan fs-4"></i>
+                </div>
+                <div class="display-6 fw-bold"><%= stats.processTotal %></div>
+                <div class="small text-secondary">Bazadagi yozuvlar</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="stat-card p-4 rounded-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small text-secondary">Foydalanuvchilar</span>
+                  <i class="bi bi-people text-purple fs-4"></i>
+                </div>
+                <div class="display-6 fw-bold"><%= stats.usersTotal %></div>
+                <div class="small text-secondary">Ro'yxatdan o'tganlar</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="stat-card p-4 rounded-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small text-secondary">Jurnal yozuvlari</span>
+                  <i class="bi bi-journal-text text-warning fs-4"></i>
+                </div>
+                <div class="display-6 fw-bold"><%= stats.logsTotal %></div>
+                <div class="small text-secondary">Audit izi</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="stat-card p-4 rounded-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small text-secondary">Rollar</span>
+                  <i class="bi bi-person-badge text-success fs-4"></i>
+                </div>
+                <div class="fw-semibold">
+                  <% usersByRole.forEach(function (r) { %>
+                  <div class="d-flex justify-content-between small py-1 border-bottom border-secondary-subtle">
+                    <span class="text-capitalize"><%= r.role %></span><span><%= r.count %></span>
+                  </div>
+                  <% }) %>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row g-3 mb-4">
+            <div class="col-lg-6">
+              <div class="card card-cyber shadow-sm border-0 h-100">
+                <div class="card-header border-secondary-subtle d-flex justify-content-between align-items-center">
+                  <span class="fw-semibold"><i class="bi bi-pie-chart me-2 text-cyan"></i>Jarayonlar statusi</span>
+                </div>
+                <div class="card-body">
+                  <canvas id="chartStatus" height="220"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card card-cyber shadow-sm border-0 h-100">
+                <div class="card-header border-secondary-subtle d-flex justify-content-between align-items-center">
+                  <span class="fw-semibold"><i class="bi bi-graph-up me-2 text-purple"></i>So'nggi 7 kun jurnali</span>
+                </div>
+                <div class="card-body">
+                  <canvas id="chartLogs" height="220"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row g-3">
+            <div class="col-lg-5">
+              <div class="card card-cyber shadow-sm border-0 h-100">
+                <div class="card-header border-secondary-subtle fw-semibold">
+                  <i class="bi bi-lightning-charge me-2 text-warning"></i>Top amallar
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-dark table-hover table-sm mb-0 align-middle">
+                      <thead class="table-secondary text-dark">
+                        <tr>
+                          <th>Amal</th>
+                          <th class="text-end">Soni</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <% logActions.forEach(function (a) { %>
+                        <tr>
+                          <td><code><%= a.action %></code></td>
+                          <td class="text-end"><%= a.c %></td>
+                        </tr>
+                        <% }) %>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="card card-cyber shadow-sm border-0 h-100">
+                <div class="card-header border-secondary-subtle fw-semibold d-flex justify-content-between">
+                  <span><i class="bi bi-clock-history me-2 text-cyan"></i>So'nggi faollik</span>
+                  <a class="small link-cyan" href="/logs">Barchasi</a>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-dark table-hover table-sm mb-0 align-middle">
+                      <thead class="table-secondary text-dark">
+                        <tr>
+                          <th>Vaqt</th>
+                          <th>Foydalanuvchi</th>
+                          <th>Amal</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <% recent.forEach(function (r) { %>
+                        <tr>
+                          <td class="text-nowrap small"><%= r.action_time %></td>
+                          <td class="small"><%= r.username || '—' %></td>
+                          <td class="small"><code><%= r.action %></code></td>
+                        </tr>
+                        <% }) %>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <%- include('../partials/scripts') %>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script>
+      window.__DASH__ = <%- JSON.stringify({ byStatus: byStatus, logDays: logDays, logActions: logActions, usersByRole: usersByRole }) %>;
+    </script>
+    <script src="/js/dashboard-charts.js"></script>
+  </body>
+</html>

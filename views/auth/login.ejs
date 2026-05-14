@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <%- include('../partials/head') %>
+  </head>
+  <body class="bg-app text-body auth-body">
+    <div class="auth-wrap d-flex align-items-center justify-content-center py-5 px-3">
+      <div class="auth-card card shadow-lg border-0 w-100" style="max-width: 440px">
+        <div class="card-body p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="auth-logo mx-auto mb-3"><i class="bi bi-shield-lock-fill fs-2"></i></div>
+            <h1 class="h4 mb-1">Tizimga kirish</h1>
+            <p class="small text-secondary mb-0">Sessiya asosida xavfsiz autentifikatsiya</p>
+          </div>
+          <%- include('../partials/flash') %>
+          <form method="post" action="/auth/login" class="vstack gap-3" autocomplete="on">
+            <div>
+              <label class="form-label">Login</label>
+              <input name="username" class="form-control form-control-lg bg-body-secondary border-0" required />
+            </div>
+            <div>
+              <label class="form-label">Parol</label>
+              <input type="password" name="password" class="form-control form-control-lg bg-body-secondary border-0" required />
+            </div>
+            <button class="btn btn-cyber btn-lg w-100" type="submit"><i class="bi bi-box-arrow-in-right me-2"></i>Kirish</button>
+          </form>
+          <% if (googleEnabled) { %>
+          <div class="divider my-4 text-center small text-secondary">yoki</div>
+          <a class="btn btn-outline-light w-100" href="/auth/google"><i class="bi bi-google me-2"></i>Google orqali kirish</a>
+          <% } else { %>
+          <p class="small text-secondary mt-3 mb-0 text-center">
+            Google OAuth uchun <code>.env</code> faylida <code>GOOGLE_CLIENT_ID</code> va <code>GOOGLE_CLIENT_SECRET</code> ni to'ldiring.
+          </p>
+          <% } %>
+          <div class="d-flex justify-content-between mt-4 small">
+            <a href="/auth/forgot" class="link-secondary">Parolni unutdingizmi?</a>
+            <a href="/auth/register" class="link-cyan">Ro'yxatdan o'tish</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <%- include('../partials/scripts') %>
+  </body>
+</html>

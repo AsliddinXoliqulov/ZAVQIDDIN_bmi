@@ -1,0 +1,11 @@
+<% if (typeof flash !== 'undefined' && flash && flash.message) { %>
+<div class="container-fluid px-0 mb-3">
+  <div
+    class="alert <%= flash.type === 'error' ? 'alert-danger' : 'alert-success' %> border-0 shadow-sm d-flex align-items-center gap-2 mb-0"
+    role="alert"
+  >
+    <i class="bi <%= flash.type === 'error' ? 'bi-shield-exclamation' : 'bi-check-circle' %>"></i>
+    <span><%= flash.message %></span>
+  </div>
+</div>
+<% } %>

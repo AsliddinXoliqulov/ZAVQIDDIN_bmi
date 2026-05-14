@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <%- include('../partials/head') %>
+  </head>
+  <body class="bg-app text-body">
+    <%- include('../partials/navbar') %>
+    <main class="container py-5 text-center" style="max-width: 640px">
+      <div class="display-1 fw-bold text-danger mb-3">500</div>
+      <h1 class="h4 mb-3">Server xatosi</h1>
+      <p class="text-secondary text-break"><%= typeof message !== 'undefined' ? message : "Noma'lum xato" %></p>
+      <a class="btn btn-cyber" href="/dashboard">Boshqaruv paneli</a>
+    </main>
+    <%- include('../partials/scripts') %>
+  </body>
+</html>

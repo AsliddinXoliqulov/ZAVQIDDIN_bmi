@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <%- include('../partials/head') %>
+  </head>
+  <body class="bg-app text-body">
+    <%- include('../partials/navbar') %>
+    <div class="layout-shell d-flex">
+      <%- include('../partials/sidebar') %>
+      <main class="main-area flex-grow-1 p-3 p-md-4">
+        <div class="container" style="max-width: 920px">
+          <div class="mb-3">
+            <a href="/processes" class="link-secondary small"><i class="bi bi-arrow-left"></i> Ro'yxatga qaytish</a>
+          </div>
+          <h1 class="h3 mb-3"><%= mode === 'create' ? 'Yangi jarayon' : 'Jarayonni tahrirlash' %></h1>
+          <%- include('../partials/flash') %>
+          <div class="card card-cyber border-0 shadow-sm">
+            <div class="card-body p-4">
+              <form method="post" action="<%= mode === 'create' ? '/processes' : '/processes/' + proc.id + '/update' %>" class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Jarayon nomi</label>
+                  <input name="process_name" class="form-control" required value="<%= proc ? proc.process_name : '' %>" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Bo'lim</label>
+                  <input name="department" class="form-control" required value="<%= proc ? proc.department : '' %>" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Himoya turi</label>
+                  <input name="protection_type" class="form-control" required value="<%= proc ? proc.protection_type : '' %>" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Mas'ul shaxs</label>
+                  <input name="responsible_person" class="form-control" required value="<%= proc ? proc.responsible_person : '' %>" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Status</label>
+                  <select name="status" class="form-select" required>
+                    <% const st = proc ? proc.status : 'faol'; %>
+                    <% [['faol','Faol'],['nofaol',"Nofaol"],["ko'rib chiqilmoqda","Ko'rib chiqilmoqda"],['reja','Rejada']].forEach(function (opt) { %>
+                    <option value="<%= opt[0] %>" <%= st === opt[0] ? 'selected' : '' %>><%= opt[1] %></option>
+                    <% }) %>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Izoh</label>
+                  <textarea name="note" rows="4" class="form-control"><%= proc ? proc.note : '' %></textarea>
+                </div>
+                <div class="col-12 d-flex gap-2">
+                  <button class="btn btn-cyber" type="submit">Saqlash</button>
+                  <a class="btn btn-outline-secondary" href="/processes">Bekor qilish</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <%- include('../partials/scripts') %>
+  </body>
+</html>
